@@ -1,51 +1,51 @@
 # Ranks — Elyzium
 
+**English** · [Українська](README.uk.md)
+
 Ranks and permissions like LuckPerms, managed through menus, with paid subscription support.
-
-> 🇺🇦 Ранги і дозволи як LuckPerms, з керуванням через меню
-
-Part of the **Elyzium Network** plugin set by Timoxa Craft Studio (Minecraft Bedrock, [Endstone](https://github.com/EndstoneMC/endstone)).
 
 ## Features
 - Inheritance, weights, timed ranks
 - Menu for groups, players, permissions
 - Donatello auto-donation sync (optional)
 
-## Install
-1. Download `endstone_ranks-1.0.0-py3-none-any.whl` from the latest **Release** of this repo.
-2. Put the `.whl` file into the `plugins/` folder of your Endstone server.
-3. Restart the server. The config appears in `plugins/ranks/config.toml` (the plugin data folder) on first start.
+## Installation
+1. Open **Releases** on the right and download **`endstone_ranks-1.0.0-py3-none-any.whl`** from the latest release.
+2. Copy the `.whl` file into the `plugins/` folder of your [Endstone](https://github.com/EndstoneMC/endstone) server.
+3. Restart the server. In the console you should see `Enabling ranks`.
 
-Requirements: Endstone 0.11+, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
+**Requirements:** Endstone 0.11 or newer, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
 
-### Works with
-- none
+### Other Elyzium plugins
+- No other plugins needed.
 
 ## Commands
-- `/rank`
-- `/rank list`
-- `/rank info [player: str]`
-- `/rank set <player: str> <rank: str> [days: int]`
-- `/rank reset <player: str>`
-- `/rank donatello <action: str> [nick: str] [card: message]`
+| Command | What it does | Usage |
+|---|---|---|
+| `/rank` | Ranks: menu, info, granting | `/rank`<br>`/rank list`<br>`/rank info [player: str]`<br>`/rank set <player: str> <rank: str> [days: int]`<br>`/rank reset <player: str>`<br>`/rank donatello <action: str> [nick: str] [card: message]` |
 
 ## Permissions
-| Permission | Description | Default |
+| Permission | Gives | Default |
 |---|---|---|
-| `ranks.command` | Перегляд свого рангу і списку рангів | True |
-| `ranks.admin` | Керування рангами, дозволами і гравцями | False |
+| `ranks.command` | See your rank and the rank list | everyone |
+| `ranks.admin` | Manage ranks, permissions and players | nobody (grant it) |
+
+Grant permissions with any permission plugin (on Elyzium: [elyzium-ranks](https://github.com/Maxim6321ua/elyzium-ranks), `/rank`).
+
+## Configuration
+The default config is `src/endstone_ranks/config.toml`; on first start it is copied to `plugins/ranks/config.toml` in the server folder (edit it there, then restart). Comments in the file are in Ukrainian. Top-level sections/options: `default_rank`, `nametag`, `expiry_check_seconds`, `database`, `donatello`.
 
 ## Languages
-Texts are lang keys `ely.*`: Ukrainian for players whose game is in Ukrainian, English for everyone else. Server-side texts come from the bundled `lang.json`; forms and chat texts sent as translatable keys need the **Elyzium Texts** resource pack (repo `elyzium-i18n`, or the `elyzium-leaderboards-pack` RP).
+Every text is a lang key `ely.*`: players whose game is in Ukrainian see Ukrainian, everyone else sees English. Server-side texts use the `lang.json` bundled in the wheel. Forms and translatable chat messages are translated by the client, so install the **Elyzium Texts** resource pack from [elyzium-i18n](https://github.com/Maxim6321ua/elyzium-i18n) (without it players see raw keys like `ely.arena.title`).
+
 ## Notes
 Set the Donatello token in the plugin data config, never in the repo.
 
-## Build from source
+## Building from source
 ```bash
 pip install build
-python -m build --wheel
+python -m build --wheel   # the wheel appears in dist/
 ```
-The wheel is written to `dist/`.
 
 ---
-Private repository of Timoxa Craft Studio. Version 1.0.0.
+Private repository of Timoxa Craft Studio (TCS). Part of the Elyzium Network plugin set.
